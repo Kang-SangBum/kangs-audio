@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-Food &amp; Seoul Travel Korean Workbook — Free Audio Guide | Kangs</title>
+  <style>
+    :root { --navy:#1A2C4E; --coral:#CE4A3A; --cream:#FAF5EC; --card:#FFFFFF; --muted:#5C606C; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--cream); color:#222; padding-bottom:48px; }
+    header { background:var(--navy); color:#fff; padding:22px 16px; text-align:center; border-bottom:4px solid #DAA544; }
+    header h1 { font-size:1.35rem; margin-bottom:6px; }
+    header p { font-size:0.9rem; opacity:0.9; }
+    .speed-bar { position:sticky; top:0; z-index:10; background:#fff; padding:10px 16px; border-bottom:1px solid #e2d8c8; display:flex; justify-content:center; gap:10px; align-items:center; }
+    .speed-btn { border:2px solid var(--navy); background:#fff; color:var(--navy); padding:6px 14px; border-radius:20px; font-weight:700; cursor:pointer; font-size:0.85rem; }
+    .speed-btn.active { background:var(--navy); color:#fff; }
+    main { max-width:720px; margin:16px auto; padding:0 14px; }
+    .track { background:var(--card); border:1px solid #e2d8c8; border-radius:14px; padding:16px; margin-bottom:16px; box-shadow:0 2px 6px rgba(0,0,0,0.04); }
+    .track-head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; }
+    .badge { background:var(--coral); color:#fff; font-size:0.75rem; font-weight:700; padding:3px 10px; border-radius:12px; }
+    .track h2 { font-size:1.05rem; color:var(--navy); flex:1; }
+    .item { display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-top:1px solid #f0ebe2; gap:10px; }
+    .kr { font-size:1.1rem; font-weight:700; color:var(--navy); }
+    .meta { font-size:0.82rem; color:var(--muted); }
+    .play-btn { background:var(--navy); color:#fff; border:none; border-radius:20px; padding:7px 14px; font-size:0.82rem; font-weight:700; cursor:pointer; white-space:nowrap; }
+    .play-btn:active { background:var(--coral); }
+    footer { text-align:center; padding:20px; font-size:0.85rem; color:var(--muted); }
+    footer a { color:var(--coral); font-weight:700; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>K-Food &amp; Seoul Travel Korean Workbook</h1>
+    <p>Official Free Audio Guide by Kangs &middot; No Login &middot; No Ads</p>
+  </header>
+  <div class="speed-bar">
+    <span style="font-size:0.85rem;font-weight:700;">Playback Speed:</span>
+    <button class="speed-btn active" id="btnNormal" onclick="setSpeed(1.0)">Normal (1.0x)</button>
+    <button class="speed-btn" id="btnSlow" onclick="setSpeed(0.75)">Slow (0.75x)</button>
+  </div>
+  <main id="app"></main>
+  <footer>
+    Published by <a href="https://www.amazon.com/author/kangs" target="_blank" rel="noopener">Kangs on Amazon</a>
+  </footer>
+  <script>
+    const TRACKS = [
+  {
+    "id": "track01",
+    "chapter": "Intro",
+    "title": "Track 01: Polite Seoul Korean (~요) Core Verbs",
+    "items": [
+      [
+        "먹어요",
+        "meo-geo-yo",
+        "I eat / Please eat"
+      ],
+      [
+        "마셔요",
+        "ma-syeo-yo",
+        "I drink"
+      ],
+      [
+        "주세요",
+        "ju-se-yo",
+        "Please give me..."
+      ],
+      [
+        "있어요?",
+        "i-sseo-yo?",
+        "Do you have...?"
+      ],
+      [
+        "없어요",
+        "eop-seo-yo",
+        "There is none / Sold out"
+      ],
+      [
+        "가요",
+        "ga-yo",
+        "I am going"
+      ]
+    ]
+  },
+  {
+    "id": "track02",
+    "chapter": "Ch. 1",
+    "title": "Track 02: K-Food Menu Favorites (1-10)",
+    "items": [
+      [
+        "김치찌개",
+        "gim-chi-jji-gae",
+        "Kimchi Stew"
+      ],
+      [
+        "삼겹살",
+        "sam-gyeop-sal",
+        "Grilled Pork Belly"
+      ],
+      [
+        "비빔밥",
+        "bi-bim-bap",
+        "Mixed Rice Bowl"
+      ],
+      [
+        "불고기",
+        "bul-go-gi",
+        "Marinated Beef BBQ"
+      ],
+      [
+        "떡볶이",
+        "tteok-bok-ki",
+        "Spicy Rice Cakes"
+      ],
+      [
+        "김밥",
+        "gim-bap",
+        "Korean Seaweed Rice Roll"
+      ],
+      [
+        "냉면",
+        "naeng-myeon",
+        "Chilled Buckwheat Noodles"
+      ],
+      [
+        "순두부",
+        "sun-du-bu",
+        "Soft Tofu Stew"
+      ],
+      [
+        "된장찌개",
+        "doen-jang-jji-gae",
+        "Soybean Paste Stew"
+      ],
+      [
+        "갈비탕",
+        "gal-bi-tang",
+        "Beef Short Rib Soup"
+      ]
+    ]
+  },
+  {
+    "id": "track03",
+    "chapter": "Ch. 1",
+    "title": "Track 03: K-Food Menu Favorites (11-20)",
+    "items": [
+      [
+        "치킨",
+        "chi-kin",
+        "Korean Fried Chicken"
+      ],
+      [
+        "만두",
+        "man-du",
+        "Korean Dumplings"
+      ],
+      [
+        "라면",
+        "ra-myeon",
+        "Korean Ramyeon Noodles"
+      ],
+      [
+        "잡채",
+        "jap-chae",
+        "Stir-Fried Glass Noodles"
+      ],
+      [
+        "파전",
+        "pa-jeon",
+        "Savory Scallion Pancake"
+      ],
+      [
+        "삼계탕",
+        "sam-gye-tang",
+        "Ginseng Chicken Soup"
+      ],
+      [
+        "국밥",
+        "guk-bap",
+        "Hearty Soup with Rice"
+      ],
+      [
+        "반찬",
+        "ban-chan",
+        "Complimentary Side Dishes"
+      ],
+      [
+        "밥",
+        "bap",
+        "Steamed Rice"
+      ],
+      [
+        "물",
+        "mul",
+        "Water"
+      ]
+    ]
+  },
+  {
+    "id": "track04",
+    "chapter": "Ch. 1",
+    "title": "Track 04: Taste, Spice & Allergy Words",
+    "items": [
+      [
+        "매워요",
+        "mae-wo-yo",
+        "It is spicy"
+      ],
+      [
+        "안 매워요",
+        "an mae-wo-yo",
+        "It is not spicy"
+      ],
+      [
+        "달아요",
+        "da-ra-yo",
+        "It is sweet"
+      ],
+      [
+        "짜요",
+        "jja-yo",
+        "It is salty"
+      ],
+      [
+        "맛있어요",
+        "ma-si-sseo-yo",
+        "It is delicious!"
+      ],
+      [
+        "뜨거워요",
+        "tteu-geo-wo-yo",
+        "It is hot (temp)"
+      ],
+      [
+        "차가워요",
+        "cha-ga-wo-yo",
+        "It is cold (temp)"
+      ],
+      [
+        "배고파요",
+        "bae-go-pa-yo",
+        "I am hungry"
+      ],
+      [
+        "배불러요",
+        "bae-bul-leo-yo",
+        "I am full"
+      ],
+      [
+        "고수",
+        "go-su",
+        "Cilantro / Coriander"
+      ],
+      [
+        "땅콩",
+        "ttang-kong",
+        "Peanuts"
+      ],
+      [
+        "채식",
+        "chae-sik",
+        "Vegetarian"
+      ],
+      [
+        "포장",
+        "po-jang",
+        "Takeout / To-go"
+      ],
+      [
+        "추가",
+        "chu-ga",
+        "Extra / Add-on"
+      ],
+      [
+        "추천",
+        "chu-cheon",
+        "Recommendation"
+      ]
+    ]
+  },
+  {
+    "id": "track05",
+    "chapter": "Ch. 1",
+    "title": "Track 05: Restaurant Ordering Sentences (1-8)",
+    "items": [
+      [
+        "여기요!",
+        "Yeo-gi-yo!",
+        "Excuse me! (Calling staff)"
+      ],
+      [
+        "메뉴판 주세요.",
+        "Me-nyu-pan ju-se-yo.",
+        "Please give me a menu."
+      ],
+      [
+        "이거 하나 주세요.",
+        "I-geo ha-na ju-se-yo.",
+        "One of this, please."
+      ],
+      [
+        "이거 두 개 주세요.",
+        "I-geo du gae ju-se-yo.",
+        "Two of these, please."
+      ],
+      [
+        "물 좀 주세요.",
+        "Mul jom ju-se-yo.",
+        "Some water, please."
+      ],
+      [
+        "안 맵게 해주세요.",
+        "An maep-ge hae-ju-se-yo.",
+        "Please make it not spicy."
+      ],
+      [
+        "덜 맵게 해주세요.",
+        "Deol maep-ge hae-ju-se-yo.",
+        "Less spicy, please."
+      ],
+      [
+        "고수 빼주세요.",
+        "Go-su ppae-ju-se-yo.",
+        "No cilantro, please."
+      ]
+    ]
+  },
+  {
+    "id": "track06",
+    "chapter": "Ch. 1",
+    "title": "Track 06: Restaurant Ordering Sentences (9-16)",
+    "items": [
+      [
+        "반찬 더 주세요.",
+        "Ban-chan deo ju-se-yo.",
+        "More side dishes, please."
+      ],
+      [
+        "추천 메뉴 뭐예요?",
+        "Chu-cheon me-nyu mwo-ye-yo?",
+        "What do you recommend?"
+      ],
+      [
+        "잘 먹겠습니다!",
+        "Jal meok-ge-sseum-ni-da!",
+        "Thank you for the meal!"
+      ],
+      [
+        "정말 맛있어요!",
+        "Jeong-mal ma-si-sseo-yo!",
+        "It is really delicious!"
+      ],
+      [
+        "포장 돼요?",
+        "Po-jang dwae-yo?",
+        "Can I get this to go?"
+      ],
+      [
+        "화장실 어디예요?",
+        "Hwa-jang-sil eo-di-ye-yo?",
+        "Where is the restroom?"
+      ],
+      [
+        "계산해 주세요.",
+        "Gye-san-hae ju-se-yo.",
+        "Check / bill, please."
+      ],
+      [
+        "잘 먹었습니다!",
+        "Jal meo-geo-sseum-ni-da!",
+        "I enjoyed the meal!"
+      ]
+    ]
+  },
+  {
+    "id": "track07",
+    "chapter": "Ch. 2",
+    "title": "Track 07: Seoul Cafe Drinks & Desserts",
+    "items": [
+      [
+        "아메리카노",
+        "a-me-ri-ka-no",
+        "Americano Coffee"
+      ],
+      [
+        "아아",
+        "a-a",
+        "Iced Americano (Seoul slang!)"
+      ],
+      [
+        "카페라떼",
+        "ka-pe-ra-tte",
+        "Cafe Latte"
+      ],
+      [
+        "바닐라라떼",
+        "ba-nil-la-ra-tte",
+        "Vanilla Latte"
+      ],
+      [
+        "말차라떼",
+        "mal-cha-ra-tte",
+        "Matcha Latte"
+      ],
+      [
+        "유자차",
+        "yu-ja-cha",
+        "Citron Honey Tea"
+      ],
+      [
+        "밀크티",
+        "mil-keu-ti",
+        "Milk Tea"
+      ],
+      [
+        "에이드",
+        "e-i-deu",
+        "Sparkling Fruit Ade"
+      ],
+      [
+        "디카페인",
+        "di-ka-pe-in",
+        "Decaf Coffee"
+      ],
+      [
+        "오트밀크",
+        "o-teu-mil-keu",
+        "Oat Milk"
+      ],
+      [
+        "팥빙수",
+        "pat-bing-su",
+        "Red Bean Shaved Ice"
+      ],
+      [
+        "붕어빵",
+        "bung-eo-ppang",
+        "Fish-Shaped Pastry"
+      ],
+      [
+        "호떡",
+        "ho-tteok",
+        "Sweet Cinnamon Pancake"
+      ],
+      [
+        "크로플",
+        "keu-ro-peul",
+        "Croissant Waffle"
+      ],
+      [
+        "소금빵",
+        "so-geum-ppang",
+        "Korean Salt Bread"
+      ],
+      [
+        "약과",
+        "yak-gwa",
+        "Honey Cookie"
+      ],
+      [
+        "치즈케이크",
+        "chi-jeu-ke-i-keu",
+        "Cheesecake"
+      ],
+      [
+        "얼음",
+        "eo-reum",
+        "Ice"
+      ],
+      [
+        "빨대",
+        "ppal-dae",
+        "Straw"
+      ],
+      [
+        "영수증",
+        "yeong-su-jeung",
+        "Receipt"
+      ]
+    ]
+  },
+  {
+    "id": "track08",
+    "chapter": "Ch. 2",
+    "title": "Track 08: Custom Cafe Orders (1-8)",
+    "items": [
+      [
+        "아이스 아메리카노 한 잔 주세요.",
+        "A-i-seu a-me-ri-ka-no han jan ju-se-yo.",
+        "One iced Americano, please."
+      ],
+      [
+        "따뜻한 걸로 주세요.",
+        "Tta-tteu-tan geol-lo ju-se-yo.",
+        "Make it hot, please."
+      ],
+      [
+        "아이스로 주세요.",
+        "A-i-seu-ro ju-se-yo.",
+        "Make it iced, please."
+      ],
+      [
+        "덜 달게 해주세요.",
+        "Deol dal-ge hae-ju-se-yo.",
+        "Less sweet, please."
+      ],
+      [
+        "얼음 적게 주세요.",
+        "Eo-reum jeok-ge ju-se-yo.",
+        "Less ice, please."
+      ],
+      [
+        "디카페인 있어요?",
+        "Di-ka-pe-in i-sseo-yo?",
+        "Do you have decaf?"
+      ],
+      [
+        "오트밀크로 바꿔 주세요.",
+        "O-teu-mil-keu-ro ba-kkwo ju-se-yo.",
+        "Please switch to oat milk."
+      ],
+      [
+        "먹고 갈게요.",
+        "Meok-go gal-ge-yo.",
+        "For here, please."
+      ]
+    ]
+  },
+  {
+    "id": "track09",
+    "chapter": "Ch. 2",
+    "title": "Track 09: Custom Cafe Orders (9-16)",
+    "items": [
+      [
+        "포장해 주세요.",
+        "Po-jang-hae ju-se-yo.",
+        "To go / takeout, please."
+      ],
+      [
+        "케이크 하나 추가요.",
+        "Ke-i-keu ha-na chu-ga-yo.",
+        "Add one cake, please."
+      ],
+      [
+        "여기 앉아도 돼요?",
+        "Yeo-gi an-ja-do dwae-yo?",
+        "May I sit here?"
+      ],
+      [
+        "와이파이 비밀번호 뭐예요?",
+        "Wa-i-pa-i bi-mil-beon-ho mwo-ye-yo?",
+        "What is the Wi-Fi password?"
+      ],
+      [
+        "콘센트 자리 있어요?",
+        "Kon-sen-teu ja-ri i-sseo-yo?",
+        "Is there a seat with an outlet?"
+      ],
+      [
+        "냅킨 어디 있어요?",
+        "Naep-kin eo-di i-sseo-yo?",
+        "Where are the napkins?"
+      ],
+      [
+        "카드 결제할게요.",
+        "Ka-deu gyeol-je-hal-ge-yo.",
+        "I will pay by card."
+      ],
+      [
+        "영수증 필요 없어요.",
+        "Yeong-su-jeung pil-yo eop-seo-yo.",
+        "No receipt needed."
+      ]
+    ]
+  },
+  {
+    "id": "track10",
+    "chapter": "Ch. 2",
+    "title": "Track 10: Korean Kiosk Screen Buttons",
+    "items": [
+      [
+        "매장",
+        "mae-jang",
+        "Dine In (Eat Here)"
+      ],
+      [
+        "포장",
+        "po-jang",
+        "Takeout (To Go)"
+      ],
+      [
+        "주문하기",
+        "ju-mun-ha-gi",
+        "Start Order"
+      ],
+      [
+        "장바구니",
+        "jang-ba-gu-ni",
+        "Shopping Cart"
+      ],
+      [
+        "결제하기",
+        "gyeol-je-ha-gi",
+        "Proceed to Pay"
+      ],
+      [
+        "신용카드",
+        "sin-yong-ka-deu",
+        "Credit / Debit Card"
+      ],
+      [
+        "취소",
+        "chwi-so",
+        "Cancel"
+      ],
+      [
+        "이전",
+        "i-jeon",
+        "Previous / Back"
+      ],
+      [
+        "다음",
+        "da-eum",
+        "Next"
+      ],
+      [
+        "확인",
+        "hwa-gin",
+        "Confirm / OK"
+      ],
+      [
+        "영수증 출력",
+        "yeong-su-jeung chul-lyeok",
+        "Print Receipt"
+      ],
+      [
+        "주문번호",
+        "ju-mun-beon-ho",
+        "Order Number"
+      ]
+    ]
+  },
+  {
+    "id": "track11",
+    "chapter": "Ch. 3",
+    "title": "Track 11: Airport, Subway & Directions Words",
+    "items": [
+      [
+        "공항",
+        "gong-hang",
+        "Airport"
+      ],
+      [
+        "지하철",
+        "ji-ha-cheol",
+        "Subway"
+      ],
+      [
+        "버스",
+        "beo-seu",
+        "Bus"
+      ],
+      [
+        "택시",
+        "taek-si",
+        "Taxi"
+      ],
+      [
+        "기차",
+        "gi-cha",
+        "Train (KTX)"
+      ],
+      [
+        "역",
+        "yeok",
+        "Station"
+      ],
+      [
+        "출구",
+        "chul-gu",
+        "Exit"
+      ],
+      [
+        "환승",
+        "hwan-seung",
+        "Transfer"
+      ],
+      [
+        "티머니",
+        "ti-meo-ni",
+        "T-money Transit Card"
+      ],
+      [
+        "충전",
+        "chung-jeon",
+        "Top-up / Recharge"
+      ],
+      [
+        "표",
+        "pyo",
+        "Ticket"
+      ],
+      [
+        "호텔",
+        "ho-tel",
+        "Hotel"
+      ],
+      [
+        "지도",
+        "ji-do",
+        "Map"
+      ],
+      [
+        "오른쪽",
+        "o-reun-jjok",
+        "Right side"
+      ],
+      [
+        "왼쪽",
+        "oen-jjok",
+        "Left side"
+      ],
+      [
+        "직진",
+        "jik-jin",
+        "Go straight"
+      ],
+      [
+        "근처",
+        "geun-cheo",
+        "Nearby"
+      ],
+      [
+        "출발",
+        "chul-bal",
+        "Departure"
+      ],
+      [
+        "도착",
+        "do-chak",
+        "Arrival"
+      ],
+      [
+        "짐",
+        "jim",
+        "Luggage / Bags"
+      ]
+    ]
+  },
+  {
+    "id": "track12",
+    "chapter": "Ch. 3",
+    "title": "Track 12: Famous Seoul & Korea Destinations",
+    "items": [
+      [
+        "서울",
+        "Seo-ul",
+        "Seoul"
+      ],
+      [
+        "명동",
+        "Myeong-dong",
+        "Myeongdong (Shopping & Street Food)"
+      ],
+      [
+        "홍대입구",
+        "Hong-dae-ip-gu",
+        "Hongdae (Youth, Cafes & Indie Music)"
+      ],
+      [
+        "강남",
+        "Gang-nam",
+        "Gangnam (Modern District)"
+      ],
+      [
+        "성수",
+        "Seong-su",
+        "Seongsu (Trendy Cafes & Pop-ups)"
+      ],
+      [
+        "북촌 한옥마을",
+        "Buk-chon Ha-nok-ma-eul",
+        "Bukchon Hanok Village"
+      ],
+      [
+        "경복궁",
+        "Gyeong-bok-gung",
+        "Gyeongbokgung Palace"
+      ],
+      [
+        "남산타워",
+        "Nam-san-ta-wo",
+        "Namsan Seoul Tower"
+      ],
+      [
+        "이태원",
+        "I-tae-won",
+        "Itaewon (Global Dining)"
+      ],
+      [
+        "인사동",
+        "In-sa-dong",
+        "Insadong (Traditional Crafts & Tea)"
+      ],
+      [
+        "한강공원",
+        "Han-gang-gong-won",
+        "Han River Park"
+      ],
+      [
+        "광장시장",
+        "Gwang-jang-si-jang",
+        "Gwangjang Traditional Market"
+      ],
+      [
+        "인천공항",
+        "In-cheon-gong-hang",
+        "Incheon International Airport"
+      ],
+      [
+        "서울역",
+        "Seo-ul-yeok",
+        "Seoul Station (KTX & AREX)"
+      ],
+      [
+        "부산",
+        "Bu-san",
+        "Busan (Coastal City)"
+      ],
+      [
+        "제주도",
+        "Je-ju-do",
+        "Jeju Island"
+      ]
+    ]
+  },
+  {
+    "id": "track13",
+    "chapter": "Ch. 3",
+    "title": "Track 13: Taxi & Subway Phrases (1-8)",
+    "items": [
+      [
+        "여기 가주세요.",
+        "Yeo-gi ga-ju-se-yo.",
+        "Please take me here."
+      ],
+      [
+        "명동으로 가주세요.",
+        "Myeong-dong-eu-ro ga-ju-se-yo.",
+        "To Myeongdong, please."
+      ],
+      [
+        "여기서 내려주세요.",
+        "Yeo-gi-seo nae-ryeo-ju-se-yo.",
+        "Please drop me off here."
+      ],
+      [
+        "얼마나 걸려요?",
+        "Eol-ma-na geol-lyeo-yo?",
+        "How long does it take?"
+      ],
+      [
+        "지하철역 어디예요?",
+        "Ji-ha-cheol-yeok eo-di-ye-yo?",
+        "Where is the subway station?"
+      ],
+      [
+        "2호선 어디로 가요?",
+        "I-ho-seon eo-di-ro ga-yo?",
+        "Which way to Line 2?"
+      ],
+      [
+        "3번 출구 어디예요?",
+        "Sam-beon chul-gu eo-di-ye-yo?",
+        "Where is Exit 3?"
+      ],
+      [
+        "티머니 카드 충전해 주세요.",
+        "Ti-meo-ni ka-deu chung-jeon-hae ju-se-yo.",
+        "Please top up my T-money card."
+      ]
+    ]
+  },
+  {
+    "id": "track14",
+    "chapter": "Ch. 3",
+    "title": "Track 14: Directions & Hotel Phrases (9-16)",
+    "items": [
+      [
+        "만원 충전해 주세요.",
+        "Ma-nwon chung-jeon-hae ju-se-yo.",
+        "Please add 10,000 won."
+      ],
+      [
+        "이 버스 명동 가요?",
+        "I beo-seu Myeong-dong ga-yo?",
+        "Does this bus go to Myeongdong?"
+      ],
+      [
+        "오른쪽으로 가세요.",
+        "O-reun-jjo-geu-ro ga-se-yo.",
+        "Go to the right."
+      ],
+      [
+        "왼쪽으로 가세요.",
+        "Oen-jjo-geu-ro ga-se-yo.",
+        "Go to the left."
+      ],
+      [
+        "쭉 직진하세요.",
+        "Jjuk jik-jin-ha-se-yo.",
+        "Go straight ahead."
+      ],
+      [
+        "여기서 멀어요?",
+        "Yeo-gi-seo meo-reo-yo?",
+        "Is it far from here?"
+      ],
+      [
+        "체크인하고 싶어요.",
+        "Che-keu-in-ha-go si-peo-yo.",
+        "I would like to check in."
+      ],
+      [
+        "짐 맡길 수 있어요?",
+        "Jim mat-gil su i-sseo-yo?",
+        "Can I store my luggage?"
+      ]
+    ]
+  },
+  {
+    "id": "track15",
+    "chapter": "Ch. 4",
+    "title": "Track 15: Shopping, K-Beauty & Convenience Store",
+    "items": [
+      [
+        "세일",
+        "se-il",
+        "Sale / Discount"
+      ],
+      [
+        "신상",
+        "sin-sang",
+        "New Arrival"
+      ],
+      [
+        "인기",
+        "in-gi",
+        "Popular / Bestseller"
+      ],
+      [
+        "샘플",
+        "saem-peul",
+        "Free Sample"
+      ],
+      [
+        "사이즈",
+        "sa-i-jeu",
+        "Size"
+      ],
+      [
+        "색깔",
+        "saek-kkal",
+        "Color"
+      ],
+      [
+        "선물",
+        "seon-mul",
+        "Gift / Souvenir"
+      ],
+      [
+        "화장품",
+        "hwa-jang-pum",
+        "Cosmetics / K-Beauty"
+      ],
+      [
+        "선크림",
+        "seon-keu-rim",
+        "Sunscreen"
+      ],
+      [
+        "마스크팩",
+        "ma-seu-keu-paek",
+        "Sheet Mask"
+      ],
+      [
+        "편의점",
+        "pyeo-nui-jeom",
+        "Convenience Store"
+      ],
+      [
+        "삼각김밥",
+        "sam-gak-gim-bap",
+        "Triangle Rice Ball"
+      ],
+      [
+        "컵라면",
+        "keop-ra-myeon",
+        "Cup Ramyeon"
+      ],
+      [
+        "바나나우유",
+        "ba-na-na-u-yu",
+        "Banana Milk"
+      ],
+      [
+        "봉투",
+        "bong-tu",
+        "Shopping Bag"
+      ],
+      [
+        "현금",
+        "hyeon-geum",
+        "Cash"
+      ],
+      [
+        "카드",
+        "ka-deu",
+        "Credit Card"
+      ],
+      [
+        "가격",
+        "ga-gyeok",
+        "Price"
+      ],
+      [
+        "택스리펀",
+        "taek-seu-ri-peon",
+        "Tax Refund"
+      ],
+      [
+        "여권",
+        "yeo-gwon",
+        "Passport"
+      ]
+    ]
+  },
+  {
+    "id": "track16",
+    "chapter": "Ch. 4",
+    "title": "Track 16: Shopping & Convenience Phrases (1-8)",
+    "items": [
+      [
+        "이거 얼마예요?",
+        "I-geo eol-ma-ye-yo?",
+        "How much is this?"
+      ],
+      [
+        "구경 좀 할게요.",
+        "Gu-gyeong jom hal-ge-yo.",
+        "Just looking, thank you."
+      ],
+      [
+        "입어봐도 돼요?",
+        "I-beo-bwa-do dwae-yo?",
+        "May I try this on?"
+      ],
+      [
+        "더 큰 사이즈 있어요?",
+        "Deo keun sa-i-jeu i-sseo-yo?",
+        "Do you have a larger size?"
+      ],
+      [
+        "더 작은 사이즈 있어요?",
+        "Deo ja-geun sa-i-jeu i-sseo-yo?",
+        "Do you have a smaller size?"
+      ],
+      [
+        "다른 색깔 있어요?",
+        "Da-reun saek-kkal i-sseo-yo?",
+        "Do you have another color?"
+      ],
+      [
+        "새 걸로 주세요.",
+        "Sae geol-lo ju-se-yo.",
+        "A new (unopened) one, please."
+      ],
+      [
+        "인기 제품 추천해 주세요.",
+        "In-gi je-pum chu-cheon-hae ju-se-yo.",
+        "Please recommend a popular item."
+      ]
+    ]
+  },
+  {
+    "id": "track17",
+    "chapter": "Ch. 4",
+    "title": "Track 17: Shopping & Convenience Phrases (9-16)",
+    "items": [
+      [
+        "이거 살게요.",
+        "I-geo sal-ge-yo.",
+        "I will buy this one."
+      ],
+      [
+        "봉투 주세요.",
+        "Bong-tu ju-se-yo.",
+        "A bag, please."
+      ],
+      [
+        "봉투 필요 없어요.",
+        "Bong-tu pil-yo eop-seo-yo.",
+        "I do not need a bag."
+      ],
+      [
+        "카드 돼요?",
+        "Ka-deu dwae-yo?",
+        "Do you accept cards?"
+      ],
+      [
+        "택스리펀 돼요?",
+        "Taek-seu-ri-peon dwae-yo?",
+        "Is tax refund available?"
+      ],
+      [
+        "데워 주세요.",
+        "De-wo ju-se-yo.",
+        "Please heat this up."
+      ],
+      [
+        "젓가락 주세요.",
+        "Jeot-ga-rak ju-se-yo.",
+        "Chopsticks, please."
+      ],
+      [
+        "감사합니다, 안녕히 계세요!",
+        "Gam-sa-ham-ni-da, an-nyeong-hi gye-se-yo!",
+        "Thank you, goodbye!"
+      ]
+    ]
+  },
+  {
+    "id": "track18",
+    "chapter": "Ch. 5",
+    "title": "Track 18: Iconic K-Drama Expressions (1-8)",
+    "items": [
+      [
+        "진짜요?",
+        "Jin-jja-yo?",
+        "Really? / Seriously?"
+      ],
+      [
+        "대박!",
+        "Dae-bak!",
+        "Awesome! / Jackpot!"
+      ],
+      [
+        "괜찮아요?",
+        "Gwaen-cha-na-yo?",
+        "Are you okay?"
+      ],
+      [
+        "괜찮아요!",
+        "Gwaen-cha-na-yo!",
+        "I am fine / No problem!"
+      ],
+      [
+        "잠깐만요!",
+        "Jam-kkan-man-yo!",
+        "Wait a second!"
+      ],
+      [
+        "미안해요.",
+        "Mi-an-hae-yo.",
+        "I am sorry."
+      ],
+      [
+        "고마워요.",
+        "Go-ma-wo-yo.",
+        "Thank you."
+      ],
+      [
+        "보고 싶어요.",
+        "Bo-go si-peo-yo.",
+        "I miss you."
+      ]
+    ]
+  },
+  {
+    "id": "track19",
+    "chapter": "Ch. 5",
+    "title": "Track 19: Iconic K-Drama Expressions (9-16)",
+    "items": [
+      [
+        "사랑해요.",
+        "Sa-rang-hae-yo.",
+        "I love you."
+      ],
+      [
+        "행복해요.",
+        "Haeng-bo-kae-yo.",
+        "I am happy."
+      ],
+      [
+        "화이팅!",
+        "Hwa-i-ting!",
+        "You can do it! / Cheer up!"
+      ],
+      [
+        "어떡해요?",
+        "Eo-tteo-kae-yo?",
+        "What should I do?"
+      ],
+      [
+        "설마!",
+        "Seol-ma!",
+        "No way! / Don't tell me!"
+      ],
+      [
+        "축하해요!",
+        "Chu-ka-hae-yo!",
+        "Congratulations!"
+      ],
+      [
+        "조심히 가세요.",
+        "Jo-sim-hi ga-se-yo.",
+        "Get home safely!"
+      ],
+      [
+        "또 만나요!",
+        "Tto man-na-yo!",
+        "See you again!"
+      ]
+    ]
+  },
+  {
+    "id": "track20",
+    "chapter": "Ch. 5",
+    "title": "Track 20: Modern Seoul Slang & Lifestyle Words",
+    "items": [
+      [
+        "꿀맛",
+        "kkul-mat",
+        "Honey-delicious (Super tasty!)"
+      ],
+      [
+        "힐링",
+        "hil-ling",
+        "Healing / Pure relaxation"
+      ],
+      [
+        "소확행",
+        "so-hwak-haeng",
+        "Small but certain happiness"
+      ],
+      [
+        "갓생",
+        "gat-saeng",
+        "Productive, awesome daily life"
+      ],
+      [
+        "혼밥",
+        "hon-bap",
+        "Eating a meal solo"
+      ],
+      [
+        "치맥",
+        "chi-maek",
+        "Fried Chicken + Beer combo"
+      ],
+      [
+        "맛집",
+        "mat-jip",
+        "Famous delicious local restaurant"
+      ],
+      [
+        "분위기",
+        "bu-nwi-gi",
+        "Vibe / Atmosphere (cafe mood)"
+      ],
+      [
+        "인생샷",
+        "in-saeng-syat",
+        "Photo of a lifetime"
+      ],
+      [
+        "최애",
+        "choe-ae",
+        "Ultimate favorite / Bias"
+      ],
+      [
+        "입덕",
+        "ip-deok",
+        "Becoming a dedicated fan"
+      ],
+      [
+        "심쿵",
+        "sim-kung",
+        "Heart-fluttering moment"
+      ],
+      [
+        "완전",
+        "wan-jeon",
+        "Totally / Super (slang intensifier)"
+      ],
+      [
+        "헐",
+        "heol",
+        "Whoa / OMG (casual exclamation)"
+      ]
+    ]
+  },
+  {
+    "id": "track21",
+    "chapter": "Ch. 6",
+    "title": "Track 21: Native Korean Numbers (1-10)",
+    "items": [
+      [
+        "하나 (한)",
+        "ha-na (han)",
+        "1 (used for counting cups/items)"
+      ],
+      [
+        "둘 (두)",
+        "dul (du)",
+        "2 (e.g., 커피 두 잔 = 2 coffees)"
+      ],
+      [
+        "셋 (세)",
+        "set (se)",
+        "3 (e.g., 세 명 = 3 people)"
+      ],
+      [
+        "넷 (네)",
+        "net (ne)",
+        "4 (e.g., 네 시 = 4 o'clock)"
+      ],
+      [
+        "다섯",
+        "da-seot",
+        "5 (items, hours, age)"
+      ],
+      [
+        "여섯",
+        "yeo-seot",
+        "6"
+      ],
+      [
+        "일곱",
+        "il-gop",
+        "7"
+      ],
+      [
+        "여덟",
+        "yeo-deol",
+        "8"
+      ],
+      [
+        "아홉",
+        "a-hop",
+        "9"
+      ],
+      [
+        "열",
+        "yeol",
+        "10"
+      ]
+    ]
+  },
+  {
+    "id": "track22",
+    "chapter": "Ch. 6",
+    "title": "Track 22: Sino-Korean Numbers (1-10,000)",
+    "items": [
+      [
+        "일",
+        "il",
+        "1 (prices, minutes, dates, subway lines)"
+      ],
+      [
+        "이",
+        "i",
+        "2 (e.g., 2호선 = Line 2)"
+      ],
+      [
+        "삼",
+        "sam",
+        "3 (e.g., 3번 출구 = Exit 3)"
+      ],
+      [
+        "사",
+        "sa",
+        "4"
+      ],
+      [
+        "오",
+        "o",
+        "5 (e.g., 오천 원 = 5,000 won)"
+      ],
+      [
+        "육",
+        "yuk",
+        "6"
+      ],
+      [
+        "칠",
+        "chil",
+        "7"
+      ],
+      [
+        "팔",
+        "pal",
+        "8"
+      ],
+      [
+        "구",
+        "gu",
+        "9"
+      ],
+      [
+        "십 / 백 / 천 / 만",
+        "sip / baek / cheon / man",
+        "10 / 100 / 1,000 / 10,000"
+      ]
+    ]
+  },
+  {
+    "id": "track23",
+    "chapter": "Ch. 6",
+    "title": "Track 23: Pharmacy & Emergency Korean Phrases",
+    "items": [
+      [
+        "도와주세요!",
+        "Do-wa-ju-se-yo!",
+        "Please help me!"
+      ],
+      [
+        "영어 할 수 있어요?",
+        "Yeong-eo hal su i-sseo-yo?",
+        "Can you speak English?"
+      ],
+      [
+        "약국 어디예요?",
+        "Yak-guk eo-di-ye-yo?",
+        "Where is the pharmacy?"
+      ],
+      [
+        "병원 어디예요?",
+        "Byeong-won eo-di-ye-yo?",
+        "Where is the hospital/clinic?"
+      ],
+      [
+        "머리가 아파요.",
+        "Meo-ri-ga a-pa-yo.",
+        "I have a headache."
+      ],
+      [
+        "배가 아파요.",
+        "Bae-ga a-pa-yo.",
+        "My stomach hurts."
+      ],
+      [
+        "감기약 주세요.",
+        "Gam-gi-yak ju-se-yo.",
+        "Cold medicine, please."
+      ],
+      [
+        "여권을 잃어버렸어요.",
+        "Yeo-gwo-neul i-reo-beo-ryeo-sse-yo.",
+        "I lost my passport."
+      ],
+      [
+        "핸드폰을 잃어버렸어요.",
+        "Haen-deu-po-neul i-reo-beo-ryeo-sse-yo.",
+        "I lost my phone."
+      ],
+      [
+        "경찰 불러주세요.",
+        "Gyeong-chal bul-leo-ju-se-yo.",
+        "Please call the police."
+      ]
+    ]
+  }
+];
+    let currentSpeed = 1.0;
+    let activeAudio = null;
+
+    function setSpeed(s) {
+      currentSpeed = s;
+      document.getElementById('btnNormal').classList.toggle('active', s === 1.0);
+      document.getElementById('btnSlow').classList.toggle('active', s === 0.75);
+    }
+
+    function speakKorean(trackId, idx, text) {
+      const suffix = currentSpeed < 1.0 ? 'slow' : 'normal';
+      const mp3Url = `audio/${trackId}_${String(idx + 1).padStart(2, '0')}_${suffix}.mp3`;
+      if (activeAudio) { activeAudio.pause(); activeAudio = null; }
+      const audio = new Audio(mp3Url);
+      activeAudio = audio;
+      audio.play().catch(() => {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'ko-KR';
+          u.rate = currentSpeed;
+          window.speechSynthesis.speak(u);
+        }
+      });
+    }
+
+    const app = document.getElementById('app');
+    TRACKS.forEach(t => {
+      const sec = document.createElement('section');
+      sec.className = 'track';
+      sec.id = t.id;
+      sec.innerHTML = `<div class="track-head"><span class="badge">${t.chapter}</span><h2>${t.title}</h2></div>`;
+      t.items.forEach((it, idx) => {
+        const row = document.createElement('div');
+        row.className = 'item';
+        const safeText = it[0].replace(/'/g, "\\'");
+        row.innerHTML = `<div><div class="kr">${it[0]}</div><div class="meta">[${it[1]}] &middot; ${it[2]}</div></div><button class="play-btn" onclick="speakKorean('${t.id}', ${idx}, '${safeText}')">&#9654; Listen</button>`;
+        sec.appendChild(row);
+      });
+      app.appendChild(sec);
+    });
+  </script>
+</body>
+</html>
